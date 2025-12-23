@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daoist Life</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;700&family=Ma+Shan+Zheng&family=Zhi+Mang+Xing&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --paper-bg: #fdfbf7;
+        --paper-texture: #f2f0e6;
+        --ink-black: #1a1a1a;
+        --ink-light: #4a4a4a;
+        --cinnabar: #aa3a3a; /* Red Seal */
+        --antique-gold: #bcab88;
+        --jade-pale: #e0e8e4;
+        --jade-deep: #5c7a68;
+        --indigo-wash: #3d4c53;
+      }
+      
+      body {
+        font-family: 'Noto Serif SC', serif;
+        background-color: var(--paper-bg);
+        color: var(--ink-black);
+        overflow-x: hidden;
+      }
+
+      /* Rice Paper Texture Overlay */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background-image: url("https://www.transparenttextures.com/patterns/rice-paper-2.png");
+        opacity: 0.6;
+        pointer-events: none;
+        z-index: 9999;
+        mix-blend-mode: multiply;
+      }
+      
+      /* Typography */
+      h1, h2, h3, h4 {
+        font-family: 'Noto Serif SC', serif;
+        letter-spacing: 0.05em;
+      }
+
+      .font-brush {
+        font-family: 'Ma Shan Zheng', cursive;
+      }
+      
+      .font-poetic {
+        font-family: 'Zhi Mang Xing', cursive;
+      }
+
+      /* --- Animations --- */
+      @keyframes unfold-scroll {
+        0% { opacity: 0; clip-path: inset(0 50% 0 50%); }
+        100% { opacity: 1; clip-path: inset(0 0 0 0); }
+      }
+      
+      @keyframes ink-spread {
+        0% { transform: scale(0.8); opacity: 0; }
+        100% { transform: scale(1.5); opacity: 0; }
+      }
+
+      @keyframes float-gentle {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
+      }
+
+      /* --- Components --- */
+
+      /* The Ink Card (Main Container) */
+      .ink-card {
+        background-color: #fffbf0;
+        border: 1px solid rgba(0,0,0,0.05);
+        box-shadow: 
+          0 4px 20px -5px rgba(0,0,0,0.1),
+          inset 0 0 40px rgba(188, 171, 136, 0.1); /* Antique gold tint */
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+      }
+      
+      /* Torn Edge / Rough Border Effect via Shadow */
+      .ink-card::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border: 1px solid transparent;
+        box-shadow: inset 0 0 10px rgba(188, 171, 136, 0.2);
+        pointer-events: none;
+      }
+
+      .ink-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px -10px rgba(0,0,0,0.15);
+      }
+
+      /* Cinnabar Seal Button */
+      .btn-seal {
+        position: relative;
+        background-color: var(--cinnabar);
+        color: #fffdf5;
+        font-family: 'Noto Serif SC', serif;
+        font-weight: 600;
+        border-radius: 4px; /* Slightly rounded, like a carved seal */
+        box-shadow: 
+          0 2px 5px rgba(170, 58, 58, 0.4),
+          inset 0 2px 5px rgba(255,255,255,0.2),
+          inset 0 -2px 5px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      
+      /* Texture on seal */
+      .btn-seal::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background-image: url("https://www.transparenttextures.com/patterns/black-scales.png");
+        opacity: 0.1;
+        mix-blend-mode: multiply;
+      }
+
+      .btn-seal:active {
+        transform: scale(0.96);
+        box-shadow: inset 0 3px 8px rgba(0,0,0,0.2);
+      }
+
+      /* Vertical Text Utility */
+      .writing-vertical {
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+      }
+
+      /* Custom Scrollbar - Minimalist Ink */
+      ::-webkit-scrollbar { width: 4px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 2px; }
+      ::-webkit-scrollbar-thumb:hover { background: var(--cinnabar); }
+      
+      /* Animation Class */
+      .animate-unfold {
+        animation: unfold-scroll 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      }
+
+    </style>
+    <script type="importmap">
+    {
+      "imports": {
+        "react/": "https://esm.sh/react@^19.2.3/",
+        "react": "https://esm.sh/react@^19.2.3",
+        "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+        "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+        "recharts": "https://esm.sh/recharts@^3.6.0"
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./index.tsx"></script>
+  </body>
+</html>
